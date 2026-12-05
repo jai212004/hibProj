@@ -12,15 +12,15 @@ import java.awt.print.Book;
 
 public class Main {
     public static void main(String[] args) {
-        Books books = new Books(13 , "5 am club" , "robin sharma" , 6);
+        Books books = new Books(901 , "java" , "jai arora" , 56);
         Configuration configuration = new Configuration();
-        configuration.configure();
         configuration.addAnnotatedClass(com.jai.entity.Books.class);
+        configuration.configure();
         SessionFactory sessionFactory = configuration.buildSessionFactory();
         Session session = sessionFactory.openSession();
         Transaction transaction = session.beginTransaction();
         session.persist(books);
         transaction.commit();
-        System.out.println(books);
+        session.close();
     }
 }
