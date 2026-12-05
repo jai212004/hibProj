@@ -9,10 +9,12 @@ import org.hibernate.cfg.Configuration;
 import java.awt.*;
 import java.awt.print.Book;
 
-
+/*
+jdbc:<database>://<host>:<port>/<database_name>
+ */
 public class Main {
     public static void main(String[] args) {
-        Books books = new Books(901 , "java" , "jai arora" , 56);
+        Books books = new Books(653 , "007" , "james bond" , 62);
         Configuration configuration = new Configuration();
         configuration.addAnnotatedClass(com.jai.entity.Books.class);
         configuration.configure();
