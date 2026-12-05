@@ -14,7 +14,7 @@ jdbc:<database>://<host>:<port>/<database_name>
  */
 public class Main {
     public static void main(String[] args) {
-        Books books = new Books(653 , "007" , "james bond" , 62);
+        Books books = new Books(659 , "ramayana" , "maharishi valmiki" , 62);
         Configuration configuration = new Configuration();
         configuration.addAnnotatedClass(com.jai.entity.Books.class);
         configuration.configure();
