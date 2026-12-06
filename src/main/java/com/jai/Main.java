@@ -20,7 +20,9 @@ public class Main {
         configuration.configure();
         SessionFactory sessionFactory = configuration.buildSessionFactory();
         Session session = sessionFactory.openSession();
-        Books books2 = session.find(com.jai.entity.Books.class , 420);
-        System.out.println(books2.getAuthor());
+        Transaction transaction = session.beginTransaction();
+        session.merge(books);
+        transaction.commit();
+        session.close();
     }
 }
