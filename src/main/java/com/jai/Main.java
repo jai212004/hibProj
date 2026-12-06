@@ -14,15 +14,13 @@ jdbc:<database>://<host>:<port>/<database_name>
  */
 public class Main {
     public static void main(String[] args) {
-        Books books = new Books(659 , "ramayana" , "maharishi valmiki" , 62);
+        Books books = new Books(420 , "monk who sold his ferrari" , "robin sharma" , 12);
         Configuration configuration = new Configuration();
         configuration.addAnnotatedClass(com.jai.entity.Books.class);
         configuration.configure();
         SessionFactory sessionFactory = configuration.buildSessionFactory();
         Session session = sessionFactory.openSession();
-        Transaction transaction = session.beginTransaction();
-        session.persist(books);
-        transaction.commit();
-        session.close();
+        Books books2 = session.find(com.jai.entity.Books.class , 420);
+        System.out.println(books2.getAuthor());
     }
 }

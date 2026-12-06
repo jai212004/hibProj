@@ -11,6 +11,7 @@ public class Books {
     String author;
     int quantity;
 
+    public Books(){}
     public Books(int id, String name, String author, int quantity) {
         this.id = id;
         this.name = name;
